@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add/Edit Fixture - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/fixture.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../dashboard/fixture-list.html" class="nav-link active">Fixtures</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2 id="pageTitle">Add Fixture</h2>
+            </div>
+
+            <div class="form-container">
+                <form id="fixtureForm">
+                    <input type="hidden" id="fixtureId">
+                    
+                    <div class="form-section">
+                        <h3>Teams</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="homeTeam">Home Team *</label>
+                                <select id="homeTeam" required>
+                                    <option value="">Select Home Team</option>
+                                    <option value="Senior A">Senior A</option>
+                                    <option value="Senior B">Senior B</option>
+                                    <option value="Midi U18">Midi U18</option>
+                                    <option value="Midi U16">Midi U16</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="awayTeam">Away Team *</label>
+                                <input type="text" id="awayTeam" placeholder="Opponent team name" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Date & Time</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fixtureDate">Date *</label>
+                                <input type="date" id="fixtureDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="fixtureTime">Time *</label>
+                                <input type="time" id="fixtureTime" required>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Match Details</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="venue">Venue</label>
+                                <input type="text" id="venue" placeholder="Match venue">
+                            </div>
+                            <div class="form-group">
+                                <label for="matchType">Match Type *</label>
+                                <select id="matchType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="league">League</option>
+                                    <option value="friendly">Friendly</option>
+                                    <option value="tournament">Tournament</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="competition">Competition</label>
+                                <input type="text" id="competition" placeholder="Competition name">
+                            </div>
+                            <div class="form-group">
+                                <label for="referee">Referee</label>
+                                <input type="text" id="referee" placeholder="Referee name">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Additional Information</h3>
+                        <div class="form-group">
+                            <label for="notes">Notes</label>
+                            <textarea id="notes" rows="3" placeholder="Additional notes..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="goBack()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Fixture</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/fixture-form.js"></script>
+</body>
+</html>

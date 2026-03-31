@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/notification.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="notification-list.html" class="nav-link active">Notifications</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Notifications</h2>
+                <button class="btn btn-secondary" onclick="markAllRead()">Mark All as Read</button>
+            </div>
+
+            <div class="notification-filter">
+                <button class="filter-btn active" onclick="filterNotifications('all')">All</button>
+                <button class="filter-btn" onclick="filterNotifications('unread')">Unread</button>
+                <button class="filter-btn" onclick="filterNotifications('match')">Match</button>
+                <button class="filter-btn" onclick="filterNotifications('training')">Training</button>
+                <button class="filter-btn" onclick="filterNotifications('system')">System</button>
+            </div>
+
+            <div class="notification-list" id="notificationList">
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/notification.js"></script>
+</body>
+</html>

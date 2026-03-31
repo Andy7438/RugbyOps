@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guardian List - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/member.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../dashboard/member-list.html" class="nav-link active">Members</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Guardian Management</h2>
+                <button class="btn btn-primary" onclick="openAddModal()">Add Guardian</button>
+            </div>
+
+            <div class="search-bar">
+                <div class="search-row">
+                    <div class="search-item">
+                        <label>Guardian Name</label>
+                        <input type="text" id="searchName" placeholder="Search by name...">
+                    </div>
+                    <div class="search-item">
+                        <button class="btn btn-primary" onclick="searchGuardians()">Search</button>
+                        <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Guardian Name</th>
+                            <th>Email</th>
+                            <th>Phone</th>
+                            <th>Youth Player</th>
+                            <th>Relationship</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="guardianTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="guardianModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Guardian</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="guardianForm">
+                <input type="hidden" id="guardianId">
+                <div class="form-group">
+                    <label>Guardian Name *</label>
+                    <input type="text" id="guardianName" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="guardianEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="guardianPhone">
+                </div>
+                <div class="form-group">
+                    <label>Youth Player *</label>
+                    <select id="youthPlayerId" required>
+                        <option value="">Select Player</option>
+                        <option value="2">Emma Wilson (Junior U14)</option>
+                        <option value="4">Sarah Davis (Midi U16)</option>
+                        <option value="7">James Taylor (Junior U14)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Relationship *</label>
+                    <select id="relationship" required>
+                        <option value="">Select Relationship</option>
+                        <option value="parent">Parent</option>
+                        <option value="guardian">Legal Guardian</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/guardian.js"></script>
+</body>
+</html>

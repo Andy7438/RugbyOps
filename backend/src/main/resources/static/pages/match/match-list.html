@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Records - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/match.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="match-list.html" class="nav-link active">Matches</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Match Records</h2>
+                <button class="btn btn-primary" onclick="openAddModal()">Add Match Record</button>
+            </div>
+
+            <div class="search-bar">
+                <div class="search-row">
+                    <div class="search-item">
+                        <label>Team</label>
+                        <select id="searchTeam">
+                            <option value="">All Teams</option>
+                            <option value="Senior A">Senior A</option>
+                            <option value="Senior B">Senior B</option>
+                            <option value="Midi U18">Midi U18</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <label>Result</label>
+                        <select id="searchResult">
+                            <option value="">All Results</option>
+                            <option value="win">Win</option>
+                            <option value="loss">Loss</option>
+                            <option value="draw">Draw</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <button class="btn btn-primary" onclick="searchMatches()">Search</button>
+                        <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Home Team</th>
+                            <th>Score</th>
+                            <th>Away Team</th>
+                            <th>Competition</th>
+                            <th>Result</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="matchTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="matchModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Match Record</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="matchForm">
+                <input type="hidden" id="matchId">
+                <div class="form-group">
+                    <label>Fixture *</label>
+                    <select id="fixtureId" required>
+                        <option value="">Select Fixture</option>
+                        <option value="1">Senior A vs Edinburgh RFC - 2026-03-20</option>
+                        <option value="2">Senior B vs Glasgow Hawks - 2026-03-14</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Home Score *</label>
+                        <input type="number" id="homeScore" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Away Score *</label>
+                        <input type="number" id="awayScore" min="0" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Match Report</label>
+                    <textarea id="matchReport" rows="4" placeholder="Match summary..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/match.js"></script>
+</body>
+</html>

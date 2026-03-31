@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Records - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="edit-profile.html" class="nav-link active">Profile</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>My Records</h2>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-sidebar">
+                    <div class="profile-avatar">
+                        <span id="avatarInitials">JS</span>
+                    </div>
+                    <div class="profile-menu">
+                        <a href="edit-profile.html" class="menu-item">Edit Profile</a>
+                        <a href="change-password.html" class="menu-item">Change Password</a>
+                        <a href="my-records.html" class="menu-item active">My Records</a>
+                    </div>
+                </div>
+
+                <div class="profile-content">
+                    <div class="records-tabs">
+                        <button class="tab-btn active" onclick="showTab('attendance')">Attendance</button>
+                        <button class="tab-btn" onclick="showTab('matches')">Matches</button>
+                        <button class="tab-btn" onclick="showTab('skills')">Skills</button>
+                    </div>
+
+                    <div class="tab-content" id="attendanceTab">
+                        <h3>Training Attendance</h3>
+                        <div class="attendance-summary">
+                            <div class="summary-item">
+                                <span class="summary-value" id="totalSessions">15</span>
+                                <span class="summary-label">Total Sessions</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-value" id="attendedSessions">12</span>
+                                <span class="summary-label">Attended</span>
+                            </div>
+                            <div class="summary-item">
+                                <span class="summary-value" id="attendanceRate">80%</span>
+                                <span class="summary-label">Attendance Rate</span>
+                            </div>
+                        </div>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Training Type</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="attendanceTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="matchesTab" style="display: none;">
+                        <h3>Match History</h3>
+                        <div class="table-container">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Date</th>
+                                        <th>Match</th>
+                                        <th>Result</th>
+                                        <th>Tries</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="matchesTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="skillsTab" style="display: none;">
+                        <h3>Skill Progress</h3>
+                        <div class="skill-list" id="skillList">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/my-records.js"></script>
+</body>
+</html>

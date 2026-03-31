@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Assessment - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="skill-assessment.html" class="nav-link active">Skills</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Skill Assessment</h2>
+                <div class="page-actions">
+                    <select id="teamSelect" onchange="loadTeamPlayers()">
+                        <option value="">Select Team</option>
+                        <option value="1">Senior A</option>
+                        <option value="2">Senior B</option>
+                        <option value="3">Midi U18</option>
+                        <option value="4">Midi U16</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="assessment-container">
+                <div class="table-container">
+                    <table class="data-table assessment-table">
+                        <thead>
+                            <tr>
+                                <th>Player</th>
+                                <th>Passing</th>
+                                <th>Tackling</th>
+                                <th>Kicking</th>
+                                <th>Ball Control</th>
+                                <th>Teamwork</th>
+                                <th>Comment</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="assessmentTableBody">
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="assessment-actions">
+                    <button class="btn btn-primary" onclick="saveAllAssessments()">Save All</button>
+                    <button class="btn btn-secondary" onclick="exportAssessments()">Export Report</button>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/skill-assessment.js"></script>
+</body>
+</html>

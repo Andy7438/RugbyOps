@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link active">Dashboard</a>
+                <a href="member-list.html" class="nav-link">Members</a>
+                <a href="team-list.html" class="nav-link">Teams</a>
+                <a href="fixture-list.html" class="nav-link">Fixtures</a>
+                <a href="../training/training-list.html" class="nav-link">Training</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="dashboard-header">
+                <h2>Dashboard</h2>
+                <p>Welcome back, <span id="welcomeName">User</span>!</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-info">
+                        <h3 id="totalMembers">156</h3>
+                        <p>Total Members</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🏉</div>
+                    <div class="stat-info">
+                        <h3 id="totalTeams">8</h3>
+                        <p>Teams</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📅</div>
+                    <div class="stat-info">
+                        <h3 id="upcomingFixtures">12</h3>
+                        <p>Upcoming Fixtures</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-info">
+                        <h3 id="complianceRate">94%</h3>
+                        <p>Compliance Rate</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="dashboard-section">
+                    <h3>Recent Members</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Type</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recentMembersTable">
+                                <tr>
+                                    <td>John Smith</td>
+                                    <td><span class="badge badge-primary">Player</span></td>
+                                    <td><span class="badge badge-success">Valid</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Emma Wilson</td>
+                                    <td><span class="badge badge-success">Youth</span></td>
+                                    <td><span class="badge badge-success">Valid</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Michael Brown</td>
+                                    <td><span class="badge badge-info">Non-Player</span></td>
+                                    <td><span class="badge badge-warning">Pending</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="dashboard-section">
+                    <h3>Upcoming Fixtures</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Team</th>
+                                    <th>Opponent</th>
+                                    <th>Date</th>
+                                </tr>
+                            </thead>
+                            <tbody id="upcomingFixturesTable">
+                                <tr>
+                                    <td>Senior A</td>
+                                    <td>Edinburgh RFC</td>
+                                    <td>2026-03-20</td>
+                                </tr>
+                                <tr>
+                                    <td>Midi U16</td>
+                                    <td>Glasgow Hawks</td>
+                                    <td>2026-03-22</td>
+                                </tr>
+                                <tr>
+                                    <td>Junior U12</td>
+                                    <td>Stirling County</td>
+                                    <td>2026-03-25</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quick-actions">
+                <h3>Quick Actions</h3>
+                <div class="action-buttons">
+                    <a href="member-list.html" class="btn btn-primary">Manage Members</a>
+                    <a href="team-list.html" class="btn btn-primary">Manage Teams</a>
+                    <a href="fixture-list.html" class="btn btn-primary">Manage Fixtures</a>
+                    <a href="../training/training-list.html" class="btn btn-primary">Manage Training</a>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

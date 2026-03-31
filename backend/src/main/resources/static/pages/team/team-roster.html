@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Roster - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/team.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../dashboard/team-list.html" class="nav-link active">Teams</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2 id="rosterTitle">Team Roster - Senior A</h2>
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="goBack()">Back</button>
+                    <button class="btn btn-primary" onclick="openAddPlayerModal()">Add Player</button>
+                </div>
+            </div>
+
+            <div class="roster-stats">
+                <div class="roster-stat">
+                    <span class="stat-number" id="totalPlayers">22</span>
+                    <span class="stat-label">Total Players</span>
+                </div>
+                <div class="roster-stat">
+                    <span class="stat-number" id="activePlayers">20</span>
+                    <span class="stat-label">Active</span>
+                </div>
+                <div class="roster-stat">
+                    <span class="stat-number" id="injuredPlayers">2</span>
+                    <span class="stat-label">Injured</span>
+                </div>
+            </div>
+
+            <div class="search-bar">
+                <div class="search-row">
+                    <div class="search-item">
+                        <label>Player Name</label>
+                        <input type="text" id="searchName" placeholder="Search by name...">
+                    </div>
+                    <div class="search-item">
+                        <label>Position</label>
+                        <select id="searchPosition">
+                            <option value="">All Positions</option>
+                            <option value="prop">Prop</option>
+                            <option value="hooker">Hooker</option>
+                            <option value="lock">Lock</option>
+                            <option value="flanker">Flanker</option>
+                            <option value="scrumhalf">Scrum Half</option>
+                            <option value="flyhalf">Fly Half</option>
+                            <option value="centre">Centre</option>
+                            <option value="wing">Wing</option>
+                            <option value="fullback">Fullback</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <label>Status</label>
+                        <select id="searchStatus">
+                            <option value="">All Status</option>
+                            <option value="active">Active</option>
+                            <option value="injured">Injured</option>
+                            <option value="suspended">Suspended</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <button class="btn btn-primary" onclick="searchPlayers()">Search</button>
+                        <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Name</th>
+                            <th>Position</th>
+                            <th>Age</th>
+                            <th>Status</th>
+                            <th>Joined</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rosterTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="addPlayerModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Player to Team</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="addPlayerForm">
+                <div class="form-group">
+                    <label>Select Player *</label>
+                    <select id="playerSelect" required>
+                        <option value="">Select Player</option>
+                        <option value="3">Michael Brown</option>
+                        <option value="5">David Johnson</option>
+                        <option value="8">Karen White</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Position *</label>
+                    <select id="positionSelect" required>
+                        <option value="">Select Position</option>
+                        <option value="prop">Prop</option>
+                        <option value="hooker">Hooker</option>
+                        <option value="lock">Lock</option>
+                        <option value="flanker">Flanker</option>
+                        <option value="scrumhalf">Scrum Half</option>
+                        <option value="flyhalf">Fly Half</option>
+                        <option value="centre">Centre</option>
+                        <option value="wing">Wing</option>
+                        <option value="fullback">Fullback</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Jersey Number</label>
+                    <input type="number" id="jerseyNumber" min="1" max="99">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Add Player</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/team-roster.js"></script>
+</body>
+</html>

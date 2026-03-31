@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixture Details - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/fixture.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../dashboard/fixture-list.html" class="nav-link active">Fixtures</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Fixture Details</h2>
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="goBack()">Back</button>
+                    <button class="btn btn-primary" onclick="editFixture()">Edit</button>
+                </div>
+            </div>
+
+            <div class="fixture-detail-container">
+                <div class="fixture-header-card">
+                    <div class="fixture-teams">
+                        <div class="team-block home-team">
+                            <h3 id="homeTeam">Senior A</h3>
+                            <span class="team-label">Home</span>
+                        </div>
+                        <div class="vs-block">
+                            <span class="vs-text">VS</span>
+                            <span class="fixture-date" id="fixtureDate">Mar 20, 2026</span>
+                            <span class="fixture-time" id="fixtureTime">15:00</span>
+                        </div>
+                        <div class="team-block away-team">
+                            <h3 id="awayTeam">Edinburgh RFC</h3>
+                            <span class="team-label">Away</span>
+                        </div>
+                    </div>
+                    <div class="fixture-status">
+                        <span class="badge badge-primary" id="fixtureStatus">Upcoming</span>
+                    </div>
+                </div>
+
+                <div class="detail-grid">
+                    <div class="detail-section">
+                        <h3>Match Information</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <label>Competition</label>
+                                <span id="competition">Scottish League</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Match Type</label>
+                                <span id="matchType">League</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Venue</label>
+                                <span id="venue">Simply Rugby Ground</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Referee</label>
+                                <span id="referee">TBC</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Squad Status</h3>
+                        <div class="squad-stats">
+                            <div class="squad-stat">
+                                <span class="stat-number" id="confirmedPlayers">18</span>
+                                <span class="stat-label">Confirmed</span>
+                            </div>
+                            <div class="squad-stat">
+                                <span class="stat-number" id="pendingPlayers">3</span>
+                                <span class="stat-label">Pending</span>
+                            </div>
+                            <div class="squad-stat">
+                                <span class="stat-number" id="injuredPlayers">1</span>
+                                <span class="stat-label">Injured</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Notes</h3>
+                    <p id="notes">Important league match. All players must arrive 1 hour before kick-off.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/fixture-detail.js"></script>
+</body>
+</html>

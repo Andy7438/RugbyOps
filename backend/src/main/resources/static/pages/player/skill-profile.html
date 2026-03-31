@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skill Profile - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/player.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="skill-profile.html" class="nav-link active">Skills</a>
+                <a href="../dashboard/my-profile.html" class="nav-link">Profile</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>My Skill Profile</h2>
+            </div>
+
+            <div class="skill-container">
+                <div class="skill-overview">
+                    <div class="skill-card">
+                        <div class="skill-card-header">
+                            <h3>Skill Overview</h3>
+                            <span class="badge badge-success">Last Updated: 2026-03-10</span>
+                        </div>
+                        <div class="skill-radar" id="skillRadar">
+                            <div class="radar-placeholder">
+                                <p>Skill Radar Chart</p>
+                                <div class="radar-visual">
+                                    <div class="radar-item" style="--angle: 0deg;"><span>Passing</span><strong>4</strong></div>
+                                    <div class="radar-item" style="--angle: 72deg;"><span>Tackling</span><strong>3</strong></div>
+                                    <div class="radar-item" style="--angle: 144deg;"><span>Kicking</span><strong>4</strong></div>
+                                    <div class="radar-item" style="--angle: 216deg;"><span>Ball Control</span><strong>5</strong></div>
+                                    <div class="radar-item" style="--angle: 288deg;"><span>Teamwork</span><strong>4</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-details">
+                    <div class="skill-section">
+                        <h3>Skill Ratings</h3>
+                        <div class="skill-list" id="skillList">
+                        </div>
+                    </div>
+
+                    <div class="skill-section">
+                        <h3>Coach Comments</h3>
+                        <div class="comments-list" id="commentsList">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/skill-profile.js"></script>
+</body>
+</html>

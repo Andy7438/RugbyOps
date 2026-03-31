@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training List - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/training.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="training-list.html" class="nav-link active">Training</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Training Sessions</h2>
+                <button class="btn btn-primary" onclick="openAddModal()">Add Training</button>
+            </div>
+
+            <div class="search-bar">
+                <div class="search-row">
+                    <div class="search-item">
+                        <label>Team</label>
+                        <select id="searchTeam">
+                            <option value="">All Teams</option>
+                            <option value="1">Senior A</option>
+                            <option value="2">Senior B</option>
+                            <option value="3">Midi U18</option>
+                            <option value="4">Midi U16</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <label>Status</label>
+                        <select id="searchStatus">
+                            <option value="">All Status</option>
+                            <option value="scheduled">Scheduled</option>
+                            <option value="completed">Completed</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <label>Date From</label>
+                        <input type="date" id="searchFromDate">
+                    </div>
+                    <div class="search-item">
+                        <button class="btn btn-primary" onclick="searchTrainings()">Search</button>
+                        <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Team</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Location</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Attendance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="trainingTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination"></div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <div class="modal" id="trainingModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add Training Session</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="trainingForm">
+                <input type="hidden" id="trainingId">
+                <div class="form-group">
+                    <label>Team *</label>
+                    <select id="teamId" required>
+                        <option value="">Select Team</option>
+                        <option value="1">Senior A</option>
+                        <option value="2">Senior B</option>
+                        <option value="3">Midi U18</option>
+                        <option value="4">Midi U16</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Date *</label>
+                    <input type="date" id="trainingDate" required>
+                </div>
+                <div class="form-group">
+                    <label>Time *</label>
+                    <input type="text" id="trainingTime" placeholder="e.g., 19:00 - 21:00" required>
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="location" placeholder="Training location">
+                </div>
+                <div class="form-group">
+                    <label>Training Type</label>
+                    <select id="trainingType">
+                        <option value="">Select Type</option>
+                        <option value="fitness">Fitness</option>
+                        <option value="skills">Skills</option>
+                        <option value="tactics">Tactics</option>
+                        <option value="match">Match Practice</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="notes" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    <script src="/js/training.js"></script>
+</body>
+</html>

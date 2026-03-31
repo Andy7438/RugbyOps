@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Match Details - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/match.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="match-list.html" class="nav-link active">Matches</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Match Details</h2>
+                <button class="btn btn-secondary" onclick="goBack()">Back</button>
+            </div>
+
+            <div class="match-detail-container">
+                <div class="match-header-card">
+                    <div class="match-teams">
+                        <div class="team-block home-team">
+                            <h3 id="homeTeam">Senior A</h3>
+                            <span class="team-label">Home</span>
+                        </div>
+                        <div class="score-block">
+                            <span class="score" id="homeScore">28</span>
+                            <span class="score-separator">-</span>
+                            <span class="score" id="awayScore">15</span>
+                        </div>
+                        <div class="team-block away-team">
+                            <h3 id="awayTeam">Edinburgh RFC</h3>
+                            <span class="team-label">Away</span>
+                        </div>
+                    </div>
+                    <div class="match-meta">
+                        <span id="matchDate">March 10, 2026</span>
+                        <span class="separator">|</span>
+                        <span id="competition">Scottish League</span>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Match Summary</h3>
+                    <p id="matchReport">A dominant performance from Senior A, with strong forward play and excellent finishing from the backs. Tries from John Smith (2), Lisa Anderson, and Harry Brown secured the bonus point victory.</p>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Try Scorers</h3>
+                    <div class="scorers-list">
+                        <div class="scorer-item">
+                            <span class="scorer-name">John Smith</span>
+                            <span class="scorer-detail">2 tries</span>
+                        </div>
+                        <div class="scorer-item">
+                            <span class="scorer-name">Lisa Anderson</span>
+                            <span class="scorer-detail">1 try</span>
+                        </div>
+                        <div class="scorer-item">
+                            <span class="scorer-name">Harry Brown</span>
+                            <span class="scorer-detail">1 try</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <h3>Player Performance</h3>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Player</th>
+                                    <th>Position</th>
+                                    <th>Tries</th>
+                                    <th>Assists</th>
+                                    <th>Tackles</th>
+                                </tr>
+                            </thead>
+                            <tbody id="performanceTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/match-detail.js"></script>
+</body>
+</html>

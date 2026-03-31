@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixtures - Rugby Management System</title>
+    <link rel="stylesheet" href="../../css/common.css">
+    <link rel="stylesheet" href="../../css/public.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="../../index.html" class="nav-link">Home</a>
+                <a href="fixtures.html" class="nav-link active">Fixtures</a>
+                <a href="results.html" class="nav-link">Results</a>
+                <a href="../auth/login.html" class="nav-link">Login</a>
+                <a href="../auth/register.html" class="nav-link btn-register">Register</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Fixture Schedule</h2>
+            </div>
+
+            <div class="search-bar">
+                <div class="search-row">
+                    <div class="search-item">
+                        <label>Age Group</label>
+                        <select id="searchLevel">
+                            <option value="">All Groups</option>
+                            <option value="junior">Junior</option>
+                            <option value="midi">Midi</option>
+                            <option value="senior">Senior</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <label>Match Type</label>
+                        <select id="searchType">
+                            <option value="">All Types</option>
+                            <option value="league">League</option>
+                            <option value="friendly">Friendly</option>
+                            <option value="tournament">Tournament</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <button class="btn btn-primary" onclick="searchFixtures()">Search</button>
+                        <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fixture-list" id="fixtureList">
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="../../js/common.js"></script>
+    <script src="../../js/public-fixture.js"></script>
+</body>
+</html>

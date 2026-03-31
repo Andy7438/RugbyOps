@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixture Calendar - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/fixture.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../dashboard/fixture-list.html" class="nav-link active">Fixtures</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Fixture Calendar</h2>
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="previousMonth()">&lt; Previous</button>
+                    <span class="current-month" id="currentMonth">March 2026</span>
+                    <button class="btn btn-secondary" onclick="nextMonth()">Next &gt;</button>
+                </div>
+            </div>
+
+            <div class="calendar-filter">
+                <label>Filter by Team:</label>
+                <select id="teamFilter" onchange="renderCalendar()">
+                    <option value="">All Teams</option>
+                    <option value="Senior A">Senior A</option>
+                    <option value="Senior B">Senior B</option>
+                    <option value="Midi U18">Midi U18</option>
+                    <option value="Midi U16">Midi U16</option>
+                </select>
+            </div>
+
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <div class="calendar-day-name">Sun</div>
+                    <div class="calendar-day-name">Mon</div>
+                    <div class="calendar-day-name">Tue</div>
+                    <div class="calendar-day-name">Wed</div>
+                    <div class="calendar-day-name">Thu</div>
+                    <div class="calendar-day-name">Fri</div>
+                    <div class="calendar-day-name">Sat</div>
+                </div>
+                <div class="calendar-body" id="calendarBody">
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/fixture-calendar.js"></script>
+</body>
+</html>

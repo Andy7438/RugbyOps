@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: rugby-management-system
+
+  # 数据库配置
+  datasource:
+    url: jdbc:mysql://localhost:3306/rugby_management?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+
+server:
+  port: 8081
+
+jwt:
+  secret: rugbyManagementSecretKey2026VeryLongSecretKeyForJwtToken
+  expiration: 86400000

@@ -1,0 +1,16 @@
+/* Index Page Specific Styles */
+
+.hero {
+    background-image: linear-gradient(rgba(26, 95, 42, 0.8), rgba(45, 143, 74, 0.8)), url('../images/rugby-bg.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+.info-section {
+    text-align: center;
+}
+
+.info-section p {
+    max-width: 800px;
+    margin: 0 auto;
+}

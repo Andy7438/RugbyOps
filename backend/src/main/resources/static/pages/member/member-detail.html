@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Details - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/member.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../dashboard/member-list.html" class="nav-link active">Members</a>
+                <a href="../dashboard/team-list.html" class="nav-link">Teams</a>
+                <a href="../dashboard/fixture-list.html" class="nav-link">Fixtures</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Member Details</h2>
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="goBack()">Back to List</button>
+                    <button class="btn btn-primary" onclick="editMember()">Edit</button>
+                </div>
+            </div>
+
+            <div class="detail-container">
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <div class="member-avatar">
+                            <span id="memberInitials">JS</span>
+                        </div>
+                        <div class="member-basic">
+                            <h3 id="memberName">John Smith</h3>
+                            <p id="memberType" class="badge badge-primary">Player Member</p>
+                            <p id="memberStatus" class="badge badge-success">Valid</p>
+                        </div>
+                    </div>
+                    
+                    <div class="detail-section">
+                        <h4>Personal Information</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <label>Email</label>
+                                <span id="memberEmail">john.smith@email.com</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Phone</label>
+                                <span id="memberPhone">+44 7700 900001</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Date of Birth</label>
+                                <span id="memberDob">1995-03-15</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Age</label>
+                                <span id="memberAge">31</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Team Information</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <label>Team</label>
+                                <span id="memberTeam">Senior A</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Position</label>
+                                <span id="memberPosition">Forward</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Joined Date</label>
+                                <span id="memberJoined">2023-09-01</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h4>Compliance Status</h4>
+                        <div class="compliance-list" id="complianceList">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/member-detail.js"></script>
+</body>
+</html>

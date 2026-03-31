@@ -1,0 +1,345 @@
+/* Player Skill Pages Styles */
+
+.skill-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.skill-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.skill-card-header {
+    background-color: #1a5f2a;
+    color: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.skill-card-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.skill-radar {
+    padding: 20px;
+    min-height: 300px;
+}
+
+.radar-placeholder {
+    text-align: center;
+    padding: 20px;
+}
+
+.radar-visual {
+    position: relative;
+    width: 250px;
+    height: 250px;
+    margin: 20px auto;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #e8f5e9, #c8e6c9, #a5d6a7, #81c784, #66bb6a, #e8f5e9);
+}
+
+.radar-item {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: center;
+    text-align: center;
+}
+
+.radar-item span {
+    display: block;
+    font-size: 12px;
+    color: #333;
+}
+
+.radar-item strong {
+    font-size: 18px;
+    color: #1a5f2a;
+}
+
+.skill-section {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.skill-section h3 {
+    font-size: 18px;
+    color: #1a5f2a;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f0f0f0;
+}
+
+.skill-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.skill-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+}
+
+.skill-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.skill-name {
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.skill-desc {
+    font-size: 12px;
+    color: #666;
+}
+
+.skill-rating {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.stars {
+    font-size: 20px;
+}
+
+.star {
+    color: #ddd;
+}
+
+.star.filled {
+    color: #ffc107;
+}
+
+.rating-label {
+    font-size: 14px;
+    color: #1a5f2a;
+    font-weight: bold;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.comment-item {
+    padding: 15px;
+    background-color: #f5f5f5;
+    border-radius: 8px;
+    border-left: 4px solid #1a5f2a;
+}
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.comment-coach {
+    font-weight: bold;
+    color: #1a5f2a;
+}
+
+.comment-date {
+    font-size: 12px;
+    color: #666;
+}
+
+.comment-text {
+    color: #333;
+    line-height: 1.6;
+}
+
+/* Assessment Page */
+.assessment-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.assessment-table th,
+.assessment-table td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.assessment-table td:first-child {
+    text-align: left;
+}
+
+.assessment-table small {
+    color: #666;
+    font-size: 12px;
+}
+
+.skill-select {
+    padding: 5px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    width: 60px;
+}
+
+.comment-input {
+    width: 100%;
+    min-height: 60px;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    resize: vertical;
+}
+
+.assessment-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+/* History Page */
+.history-container {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 30px;
+}
+
+.history-timeline {
+    position: relative;
+    padding-left: 30px;
+}
+
+.history-timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #1a5f2a;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid #eee;
+}
+
+.timeline-item:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.timeline-marker {
+    position: absolute;
+    left: -24px;
+    top: 5px;
+    width: 12px;
+    height: 12px;
+    background-color: #1a5f2a;
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 2px #1a5f2a;
+}
+
+.timeline-content {
+    background-color: #f5f5f5;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.timeline-date {
+    font-weight: bold;
+    color: #1a5f2a;
+}
+
+.timeline-coach {
+    color: #666;
+    font-size: 14px;
+}
+
+.timeline-skills {
+    margin-bottom: 15px;
+}
+
+.skill-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.skill-bar .skill-name {
+    width: 100px;
+    font-size: 14px;
+}
+
+.bar-container {
+    flex: 1;
+    height: 8px;
+    background-color: #ddd;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: #1a5f2a;
+    border-radius: 4px;
+}
+
+.skill-bar .skill-value {
+    width: 40px;
+    text-align: right;
+    font-size: 14px;
+    font-weight: bold;
+    color: #1a5f2a;
+}
+
+.timeline-comment {
+    font-style: italic;
+    color: #666;
+    padding-top: 10px;
+    border-top: 1px solid #ddd;
+}
+
+@media (max-width: 768px) {
+    .skill-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .skill-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

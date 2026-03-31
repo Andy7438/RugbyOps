@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Details - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/team.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../dashboard/team-list.html" class="nav-link active">Teams</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Team Details</h2>
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="goBack()">Back</button>
+                    <button class="btn btn-primary" onclick="editTeam()">Edit</button>
+                </div>
+            </div>
+
+            <div class="team-detail-container">
+                <div class="team-header-card">
+                    <div class="team-info">
+                        <h2 id="teamName">Senior A</h2>
+                        <div class="team-meta">
+                            <span class="badge badge-primary" id="teamLevel">Senior</span>
+                            <span class="team-coach">Coach: <strong id="coachName">Coach Thompson</strong></span>
+                        </div>
+                    </div>
+                    <div class="team-stats">
+                        <div class="stat">
+                            <span class="stat-number" id="playerCount">22</span>
+                            <span class="stat-label">Players</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number" id="winRate">75%</span>
+                            <span class="stat-label">Win Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-grid">
+                    <div class="detail-section">
+                        <h3>Team Information</h3>
+                        <div class="info-list">
+                            <div class="info-item">
+                                <label>Team Level</label>
+                                <span id="level">Senior</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Age Group</label>
+                                <span id="ageGroup">18+</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Training Day</label>
+                                <span id="trainingDay">Tuesday, Thursday</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Training Time</label>
+                                <span id="trainingTime">19:00 - 21:00</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Home Venue</label>
+                                <span id="venue">Simply Rugby Ground</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-section">
+                        <h3>Season Statistics</h3>
+                        <div class="stats-grid">
+                            <div class="stat-box">
+                                <span class="stat-value" id="matchesPlayed">12</span>
+                                <span class="stat-name">Matches</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value" id="wins">9</span>
+                                <span class="stat-name">Wins</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value" id="draws">1</span>
+                                <span class="stat-name">Draws</span>
+                            </div>
+                            <div class="stat-box">
+                                <span class="stat-value" id="losses">2</span>
+                                <span class="stat-name">Losses</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="section-header">
+                        <h3>Team Roster</h3>
+                        <a href="team-roster.html?id=1" class="btn btn-secondary btn-sm">View Full Roster</a>
+                    </div>
+                    <div class="table-container">
+                        <table class="data-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Position</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="rosterTable">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/team-detail.js"></script>
+</body>
+</html>

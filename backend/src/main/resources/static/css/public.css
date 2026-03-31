@@ -1,0 +1,110 @@
+/* Public Pages Styles */
+
+.results-list {
+    display: grid;
+    gap: 20px;
+}
+
+.result-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.result-header {
+    background-color: #1a5f2a;
+    color: white;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.result-date {
+    font-size: 14px;
+}
+
+.result-body {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.team-score {
+    flex: 1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 20px;
+}
+
+.team-score.winner {
+    background-color: #d4edda;
+    border-radius: 5px;
+}
+
+.team-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+}
+
+.score {
+    font-size: 32px;
+    font-weight: bold;
+    color: #1a5f2a;
+}
+
+.vs {
+    font-size: 14px;
+    color: #666;
+    padding: 0 20px;
+}
+
+.result-footer {
+    padding: 10px 20px;
+    background-color: #f5f5f5;
+    border-top: 1px solid #ddd;
+}
+
+.venue {
+    font-size: 14px;
+    color: #666;
+}
+
+.no-data {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    background-color: white;
+    border-radius: 10px;
+}
+
+/* Fixture Cards */
+.fixture-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.fixture-card .fixture-date {
+    font-size: 14px;
+    color: #1a5f2a;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.fixture-card .fixture-teams {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.fixture-card .fixture-info {
+    font-size: 14px;
+    color: #666;
+}

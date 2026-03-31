@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Record Attendance - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/training.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="training-list.html" class="nav-link active">Training</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Record Attendance</h2>
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="goBack()">Back</button>
+                </div>
+            </div>
+
+            <div class="training-info-bar">
+                <div class="info-item">
+                    <strong>Team:</strong> <span id="teamName">Senior A</span>
+                </div>
+                <div class="info-item">
+                    <strong>Date:</strong> <span id="trainingDate">2026-03-20</span>
+                </div>
+                <div class="info-item">
+                    <strong>Time:</strong> <span id="trainingTime">19:00 - 21:00</span>
+                </div>
+            </div>
+
+            <div class="attendance-actions">
+                <button class="btn btn-success" onclick="markAllPresent()">Mark All Present</button>
+                <button class="btn btn-warning" onclick="markAllAbsent()">Mark All Absent</button>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Player</th>
+                            <th>Status</th>
+                            <th>Check-in Time</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="attendanceTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="form-actions">
+                <button class="btn btn-secondary" onclick="goBack()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveAttendance()">Save Attendance</button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/attendance.js"></script>
+</body>
+</html>

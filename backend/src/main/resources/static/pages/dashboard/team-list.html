@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team List - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/team.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="member-list.html" class="nav-link">Members</a>
+                <a href="team-list.html" class="nav-link active">Teams</a>
+                <a href="fixture-list.html" class="nav-link">Fixtures</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Team Management</h2>
+                <button class="btn btn-primary" onclick="openAddModal()">Create Team</button>
+            </div>
+
+            <div class="search-bar">
+                <div class="search-row">
+                    <div class="search-item">
+                        <label>Team Name</label>
+                        <input type="text" id="searchName" placeholder="Search by name...">
+                    </div>
+                    <div class="search-item">
+                        <label>Age Level</label>
+                        <select id="searchLevel">
+                            <option value="">All Levels</option>
+                            <option value="junior">Junior</option>
+                            <option value="midi">Midi</option>
+                            <option value="senior">Senior</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <button class="btn btn-primary" onclick="searchTeams()">Search</button>
+                        <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="team-grid" id="teamGrid">
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Add/Edit Team Modal -->
+    <div class="modal" id="teamModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Create Team</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="teamForm">
+                <input type="hidden" id="teamId">
+                <div class="form-group">
+                    <label>Team Name *</label>
+                    <input type="text" id="teamName" required>
+                </div>
+                <div class="form-group">
+                    <label>Age Level *</label>
+                    <select id="ageLevel" required>
+                        <option value="">Select Level</option>
+                        <option value="junior">Junior (Under 13)</option>
+                        <option value="midi">Midi (13-18)</option>
+                        <option value="senior">Senior (18+)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Coach</label>
+                    <select id="coachId">
+                        <option value="">Select Coach</option>
+                        <option value="1">John Coach</option>
+                        <option value="2">Mike Trainer</option>
+                        <option value="3">Sarah Coach</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="description" rows="3"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/team.js"></script>
+</body>
+</html>

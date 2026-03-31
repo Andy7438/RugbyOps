@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notification Details - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/notification.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="notification-list.html" class="nav-link active">Notifications</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Notification Details</h2>
+                <button class="btn btn-secondary" onclick="goBack()">Back</button>
+            </div>
+
+            <div class="notification-detail-container">
+                <div class="notification-detail-card">
+                    <div class="notification-header">
+                        <span class="notification-type-badge" id="notificationType">Match</span>
+                        <span class="notification-date" id="notificationDate">March 18, 2026 10:30</span>
+                    </div>
+                    <h3 id="notificationTitle">Upcoming Match</h3>
+                    <div class="notification-body">
+                        <p id="notificationMessage">Senior A vs Edinburgh RFC on March 20, 2026 at 15:00</p>
+                    </div>
+                    <div class="notification-footer">
+                        <button class="btn btn-primary" id="actionButton">View Fixture</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/notification-detail.js"></script>
+</body>
+</html>

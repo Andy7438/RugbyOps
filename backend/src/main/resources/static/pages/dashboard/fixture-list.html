@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixture List - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/fixture.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="member-list.html" class="nav-link">Members</a>
+                <a href="team-list.html" class="nav-link">Teams</a>
+                <a href="fixture-list.html" class="nav-link active">Fixtures</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Fixture Management</h2>
+                <button class="btn btn-primary" onclick="openAddModal()">Create Fixture</button>
+            </div>
+
+            <div class="search-bar">
+                <div class="search-row">
+                    <div class="search-item">
+                        <label>Team</label>
+                        <select id="searchTeam">
+                            <option value="">All Teams</option>
+                            <option value="1">Senior A</option>
+                            <option value="2">Senior B</option>
+                            <option value="3">Midi U18</option>
+                            <option value="4">Midi U16</option>
+                            <option value="5">Junior U14</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <label>Status</label>
+                        <select id="searchStatus">
+                            <option value="">All Status</option>
+                            <option value="upcoming">Upcoming</option>
+                            <option value="completed">Completed</option>
+                            <option value="rescheduled">Rescheduled</option>
+                            <option value="cancelled">Cancelled</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <label>Match Type</label>
+                        <select id="searchType">
+                            <option value="">All Types</option>
+                            <option value="league">League</option>
+                            <option value="friendly">Friendly</option>
+                            <option value="tournament">Tournament</option>
+                        </select>
+                    </div>
+                    <div class="search-item">
+                        <button class="btn btn-primary" onclick="searchFixtures()">Search</button>
+                        <button class="btn btn-secondary" onclick="resetSearch()">Reset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Team</th>
+                            <th>Opponent</th>
+                            <th>Venue</th>
+                            <th>Type</th>
+                            <th>Status</th>
+                            <th>Score</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fixtureTableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="pagination" id="pagination">
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Add/Edit Fixture Modal -->
+    <div class="modal" id="fixtureModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">Create Fixture</h3>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <form id="fixtureForm">
+                <input type="hidden" id="fixtureId">
+                <div class="form-group">
+                    <label>Team *</label>
+                    <select id="teamId" required>
+                        <option value="">Select Team</option>
+                        <option value="1">Senior A</option>
+                        <option value="2">Senior B</option>
+                        <option value="3">Midi U18</option>
+                        <option value="4">Midi U16</option>
+                        <option value="5">Junior U14</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Opponent *</label>
+                    <input type="text" id="opponent" required placeholder="Enter opponent name">
+                </div>
+                <div class="form-row">
+                    <div class="form-group half">
+                        <label>Date *</label>
+                        <input type="date" id="matchDate" required placeholder="YYYY-MM-DD">
+                    </div>
+                    <div class="form-group half">
+                        <label>Time *</label>
+                        <input type="time" id="matchTime" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Venue *</label>
+                    <input type="text" id="venue" required placeholder="Enter venue">
+                </div>
+                <div class="form-group">
+                    <label>Match Type *</label>
+                    <select id="matchType" required>
+                        <option value="">Select Type</option>
+                        <option value="league">League</option>
+                        <option value="friendly">Friendly</option>
+                        <option value="tournament">Tournament</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Home/Away</label>
+                    <select id="homeAway">
+                        <option value="home">Home</option>
+                        <option value="away">Away</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Notes</label>
+                    <textarea id="notes" rows="3" placeholder="Additional notes"></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/fixture.js"></script>
+</body>
+</html>

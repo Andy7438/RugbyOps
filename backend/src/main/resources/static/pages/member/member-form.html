@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add/Edit Member - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/member.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="../dashboard/member-list.html" class="nav-link active">Members</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2 id="pageTitle">Add Member</h2>
+            </div>
+
+            <div class="form-container">
+                <form id="memberForm">
+                    <input type="hidden" id="memberId">
+                    
+                    <div class="form-section">
+                        <h3>Personal Information</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="firstName">First Name *</label>
+                                <input type="text" id="firstName" name="firstName" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="lastName">Last Name *</label>
+                                <input type="text" id="lastName" name="lastName" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="email">Email *</label>
+                                <input type="email" id="email" name="email" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" name="phone">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="dob">Date of Birth</label>
+                                <input type="date" id="dob" name="dob">
+                            </div>
+                            <div class="form-group">
+                                <label for="memberType">Member Type *</label>
+                                <select id="memberType" name="memberType" required>
+                                    <option value="">Select Type</option>
+                                    <option value="player_member">Player Member (18+)</option>
+                                    <option value="youth_player">Youth Player (Under 18)</option>
+                                    <option value="non_player_member">Non-Player Member</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <h3>Team Assignment</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="teamId">Team</label>
+                                <select id="teamId" name="teamId">
+                                    <option value="">No Team</option>
+                                    <option value="1">Senior A</option>
+                                    <option value="2">Senior B</option>
+                                    <option value="3">Midi U18</option>
+                                    <option value="4">Midi U16</option>
+                                    <option value="5">Junior U14</option>
+                                    <option value="6">Junior U12</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="position">Position</label>
+                                <select id="position" name="position">
+                                    <option value="">Select Position</option>
+                                    <option value="prop">Prop</option>
+                                    <option value="hooker">Hooker</option>
+                                    <option value="lock">Lock</option>
+                                    <option value="flanker">Flanker</option>
+                                    <option value="number8">Number 8</option>
+                                    <option value="scrumhalf">Scrum Half</option>
+                                    <option value="flyhalf">Fly Half</option>
+                                    <option value="centre">Centre</option>
+                                    <option value="wing">Wing</option>
+                                    <option value="fullback">Fullback</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-section" id="guardianSection" style="display: none;">
+                        <h3>Guardian Information (For Youth Players)</h3>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="guardianName">Guardian Name</label>
+                                <input type="text" id="guardianName" name="guardianName">
+                            </div>
+                            <div class="form-group">
+                                <label for="guardianPhone">Guardian Phone</label>
+                                <input type="tel" id="guardianPhone" name="guardianPhone">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="guardianEmail">Guardian Email</label>
+                            <input type="email" id="guardianEmail" name="guardianEmail">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="goBack()">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Save Member</button>
+                    </div>
+                </form>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/member-form.js"></script>
+</body>
+</html>

@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Training Details - Rugby Management System</title>
+    <link rel="stylesheet" href="/css/common.css">
+    <link rel="stylesheet" href="/css/training.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>Rugby Management System</h1>
+            </div>
+            <nav class="nav">
+                <a href="/index.html" class="nav-link">Home</a>
+                <a href="../dashboard/dashboard.html" class="nav-link">Dashboard</a>
+                <a href="training-list.html" class="nav-link active">Training</a>
+                <span class="nav-link user-info">Hello, <span id="userName">User</span></span>
+                <a href="#" class="nav-link btn-register logout-btn">Logout</a>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="page-header">
+                <h2>Training Details</h2>
+                <div class="page-actions">
+                    <button class="btn btn-secondary" onclick="goBack()">Back</button>
+                    <button class="btn btn-primary" onclick="recordAttendance()">Record Attendance</button>
+                </div>
+            </div>
+
+            <div class="training-detail-container">
+                <div class="detail-card">
+                    <div class="detail-header">
+                        <div class="training-info">
+                            <h3 id="teamName">Senior A</h3>
+                            <p class="training-date" id="trainingDate">March 20, 2026</p>
+                        </div>
+                        <span class="badge badge-primary" id="trainingStatus">Scheduled</span>
+                    </div>
+                    
+                    <div class="detail-body">
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <label>Time</label>
+                                <span id="trainingTime">19:00 - 21:00</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Location</label>
+                                <span id="location">Main Pitch</span>
+                            </div>
+                        </div>
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <label>Training Type</label>
+                                <span id="trainingType">Skills Training</span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Coach</label>
+                                <span id="coachName">Coach Thompson</span>
+                            </div>
+                        </div>
+                        <div class="detail-item full-width">
+                            <label>Notes</label>
+                            <p id="notes">Focus on passing drills and defensive positioning.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="attendance-section">
+                    <h3>Attendance Summary</h3>
+                    <div class="attendance-stats">
+                        <div class="attendance-stat">
+                            <span class="stat-number" id="presentCount">18</span>
+                            <span class="stat-label">Present</span>
+                        </div>
+                        <div class="attendance-stat">
+                            <span class="stat-number" id="absentCount">3</span>
+                            <span class="stat-label">Absent</span>
+                        </div>
+                        <div class="attendance-stat">
+                            <span class="stat-number" id="lateCount">1</span>
+                            <span class="stat-label">Late</span>
+                        </div>
+                        <div class="attendance-stat">
+                            <span class="stat-number" id="attendanceRate">82%</span>
+                            <span class="stat-label">Attendance Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <h3>Attendance List</h3>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Player</th>
+                                <th>Status</th>
+                                <th>Check-in Time</th>
+                                <th>Notes</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attendanceTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2026 Simply Rugby Club. All rights reserved.</p>
+        </footer>
+    </div>
+
+    <script src="/js/common.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/training-detail.js"></script>
+</body>
+</html>
